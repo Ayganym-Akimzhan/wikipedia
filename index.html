@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="flex justify-center items-center flex-col gap-10">
+    <nav class="bg-purple-300 w-full p-3 font-medium flex justify-center">
+      <p>
+        | intro | preview |challenge links | useful resources | hints |api url |
+      </p>
+    </nav>
+
+    <h1 class="font-serif font-bold text-[25px]">What will you build ?</h1>
+
+    <div class="pgae flex flex-col gap-5 justify-center w-full items-center">
+      <img class="w-50 h-48" src="Wikipedia-logo-v2.svg.png" />
+      <p class="font-bold text-[25px] font-serif">WIKIPEDIA API</p>
+      <div class="s flex justify-center items-center">
+        <input
+          class="bg-gray-100 p-3 rounded-l-[5px]"
+          type="text"
+          placeholder="Search.."
+        />
+        <button class="w-10 h-12 bg-gray-100">
+          <img class="w-7 h-7" src="search.png" />
+        </button>
+      </div>
+    </div>
+
+    <div
+      class="grid-container grid grid-cols-5 gap-3 w-340 grid-rows-2 h-auto"
+    ></div>
+    <script>
+      const grid = document.querySelector(".grid-container");
+      const URL = "./data.json";
+
+      async function addBox() {
+        const promise = await fetch(URL);
+        const data = await promise.json();
+
+        const items = Object.values(data);
+
+        items.forEach((item) => {
+          const box = document.createElement("div");
+
+          box.innerHTML = `
+          <div class="box bg-white p-6 rounded h-60 shadow-md transition hover:shadow-xl/30">
+
+                  <h2 class="font-bold mb-2">
+                    ${item.title}
+                  </h2>
+                  <p class="text-sm text-gray-600">
+                    ${item.description}
+                  </p>
+      </div>
+
+                `;
+
+          grid.appendChild(box);
+        });
+      }
+
+      addBox();
+    </script>
+  </body>
+</html>
